@@ -1,0 +1,23 @@
+# Render: New > Blueprint. Besplatan Static Site.
+services:
+  - type: web
+    name: prorentico
+    runtime: static
+    staticPublishPath: ./public
+    routes: # stare adrese sa ranijeg sajta
+      - type: redirect
+        source: /en.php
+        destination: /en.html
+      - type: redirect
+        source: /index.php
+        destination: /
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
